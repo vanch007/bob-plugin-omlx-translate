@@ -1,0 +1,189 @@
+{
+  "identifier": "com.vanch.translate.omlx",
+  "version": "0.1.0",
+  "category": "translate",
+  "name": "oMLX Translate",
+  "summary": "Use local oMLX OpenAI-compatible chat models for Bob translation.",
+  "icon": "001",
+  "author": "vanch",
+  "homepage": "https://github.com/jundot/omlx",
+  "minBobVersion": "1.15.0",
+  "options": [
+    {
+      "identifier": "baseUrl",
+      "type": "text",
+      "title": "oMLX Base URL",
+      "defaultValue": "http://127.0.0.1:8000/v1",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "http://127.0.0.1:8000/v1"
+      },
+      "desc": "OpenAI-compatible API base URL. Keep the /v1 suffix."
+    },
+    {
+      "identifier": "apiKey",
+      "type": "text",
+      "title": "API Key",
+      "defaultValue": "1234",
+      "textConfig": {
+        "type": "secure",
+        "placeholderText": "Optional if localhost auth is disabled"
+      },
+      "desc": "Bearer token used when oMLX API key authentication is enabled."
+    },
+    {
+      "identifier": "modelPreset",
+      "type": "menu",
+      "title": "Model",
+      "defaultValue": "custom",
+      "menuValues": [
+        {
+          "title": "Custom Model ID",
+          "value": "custom"
+        },
+        {
+          "title": "Huihui MiniCPM-V 4.6 bf16",
+          "value": "Huihui-MiniCPM-V-4.6-abliterated-mlx-bf16"
+        },
+        {
+          "title": "Huihui MiniCPM-V 4.6 mxfp8",
+          "value": "Huihui-MiniCPM-V-4.6-abliterated-mlx-mxfp8"
+        },
+        {
+          "title": "Huihui MiniCPM-V 4.6 nvfp4",
+          "value": "Huihui-MiniCPM-V-4.6-abliterated-mlx-nvfp4"
+        },
+        {
+          "title": "Huihui Qwen3.6 35B A3B 8bit",
+          "value": "Huihui-Qwen3.6-35B-A3B-Claude-4.6-Opus-abliterated-mlx-8bit"
+        },
+        {
+          "title": "Qwen3.6 35B A3B DFlash",
+          "value": "Qwen3.6-35B-A3B-DFlash"
+        },
+        {
+          "title": "Gemma 4 E4B Heretic 4Bit",
+          "value": "gemma-4-E4B-it-heretic-mlx-4Bit"
+        },
+        {
+          "title": "Gemma 4 E4B Ultra Heretic",
+          "value": "gemma-4-E4B-it-ultra-uncensored-heretic-MLX-4bit-mixed_4_6"
+        }
+      ],
+      "desc": "Choose a discovered local oMLX model, or use Custom Model ID below."
+    },
+    {
+      "identifier": "model",
+      "type": "text",
+      "title": "Custom Model ID",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "Run GET /v1/models or check oMLX Admin"
+      },
+      "desc": "Used only when Model is set to Custom Model ID."
+    },
+    {
+      "identifier": "stream",
+      "type": "menu",
+      "title": "Stream Output",
+      "defaultValue": "yes",
+      "menuValues": [
+        {
+          "title": "Yes",
+          "value": "yes"
+        },
+        {
+          "title": "No",
+          "value": "no"
+        }
+      ],
+      "desc": "Enable Bob streaming output via oMLX chat completions."
+    },
+    {
+      "identifier": "includeUsage",
+      "type": "menu",
+      "title": "Stream Usage Stats",
+      "defaultValue": "yes",
+      "menuValues": [
+        {
+          "title": "Yes",
+          "value": "yes"
+        },
+        {
+          "title": "No",
+          "value": "no"
+        }
+      ],
+      "desc": "Send stream_options.include_usage=true for oMLX/OpenAI-compatible usage chunks."
+    },
+    {
+      "identifier": "temperature",
+      "type": "text",
+      "title": "Temperature",
+      "defaultValue": "0.2",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "0.2"
+      }
+    },
+    {
+      "identifier": "maxTokens",
+      "type": "text",
+      "title": "Max Tokens",
+      "defaultValue": "2048",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "2048"
+      }
+    },
+    {
+      "identifier": "systemPrompt",
+      "type": "text",
+      "title": "System Prompt",
+      "defaultValue": "You are a precise translation engine. Translate the user text faithfully. Preserve meaning, tone, Markdown, URLs, code blocks, placeholders, numbers, line breaks, and product names. Return only the translated text.",
+      "textConfig": {
+        "type": "visible",
+        "height": 90,
+        "placeholderText": "Custom translation behavior"
+      }
+    },
+    {
+      "identifier": "splitThinkTag",
+      "type": "menu",
+      "title": "Parse <think> Tags",
+      "defaultValue": "yes",
+      "menuValues": [
+        {
+          "title": "Yes",
+          "value": "yes"
+        },
+        {
+          "title": "No",
+          "value": "no"
+        }
+      ],
+      "desc": "Let Bob display reasoning text separately when the model emits <think>...</think>."
+    },
+    {
+      "identifier": "extraBody",
+      "type": "text",
+      "title": "Extra JSON Body",
+      "textConfig": {
+        "type": "visible",
+        "height": 80,
+        "placeholderText": "{\"top_p\":0.9,\"reasoning_effort\":\"low\"}"
+      },
+      "desc": "Optional JSON merged into the chat/completions request for oMLX-compatible advanced parameters."
+    },
+    {
+      "identifier": "timeout",
+      "type": "text",
+      "title": "Timeout Seconds",
+      "defaultValue": "120",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "120"
+      }
+    }
+  ]
+}
